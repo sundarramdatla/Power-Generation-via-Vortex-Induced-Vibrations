@@ -1,3 +1,5 @@
+# Hydropower with Vortex Induced Vibrations
+
 Vortex induced vibrations (VIV) are well studied oscillations created by the phonemon of vortex shedding, where flow is periodically seperated from the surface of a bluff body leading to periodic lift forces.
 Potential application to generate low power and clean hydropower energy is explored here using vortex induced vibrations of a cylinder driving an electromagnet through a coil of wire to generate current in low-knot flow.
 Due to high computational times, a cylinder of radius 0.2m and 1.0 kg in 1.0 m/s inlet flow at Reynolds number 100 is initialized to drive a magnet with 0.2 Am^2 magnetic moment in a 10 Ohm resistor load, which delivers approximately 4 microwatts of power.
