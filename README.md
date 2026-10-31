@@ -20,7 +20,9 @@ where \(f_s\) is the vortex shedding frequency, \(D\) is the cylinder diameter, 
 
 ## How It Was Built
 
-Developed a Python CFD solver using a 161×161 Eulerian grid and a 100-point Lagrangian boundary mesh to model fluid–structure interactions. Implemented Chorin's projection method, finite-difference discretization, and Jacobi iteration for pressure correction, coupling the fluid and cylinder through a four-point Peskin immersed boundary kernel. Simulated 20,000 time steps using adaptive time stepping and a Courant–Friedrichs–Lewy (CFL) condition of 0.5 to maintain numerical stability. Applied time-series correlation analysis and Fast Fourier Transforms (FFT) to extract dominant vortex shedding frequencies and validate wake behavior.
+Developed a Python CFD solver using a 161×161 Eulerian grid and a 100-point Lagrangian boundary mesh to model fluid–structure interactions. Implemented Chorin's projection method, finite-difference discretization, and Jacobi iteration for pressure correction, coupling the fluid and cylinder through a four-point Peskin immersed boundary kernel. Simulated 20,000 time steps using adaptive time stepping and a Courant–Friedrichs–Lewy (CFL) condition of 0.5 to maintain numerical stability.
+
+Developed a statistical signal-processing methodology to identify vortex shedding frequencies by computing Pearson correlation coefficients between consecutive two-dimensional velocity fields, adjusted for changes in mean flow magnitude. Converted the resulting correlation time series from nonuniform adaptive time steps to a uniform 20 Hz sampling frequency using linear interpolation. Applied mean subtraction, linear detrending, Hann windowing, and Fast Fourier Transforms (FFT) to extract dominant oscillation frequencies from the correlation signal and calculate the Strouhal number.
 
 ## Results
 
