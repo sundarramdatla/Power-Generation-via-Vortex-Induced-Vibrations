@@ -1,19 +1,37 @@
-# Hydropower with Vortex Induced Vibrations
+# Hydropower Generation Using Vortex-Induced Vibrations
 
-Vortex induced vibrations (VIV) are well studied oscillations created by the phonemon of vortex shedding, where flow is periodically seperated from the surface of a bluff body leading to periodic lift forces.
-Potential application to generate low power and clean hydropower energy is explored here using vortex induced vibrations of a cylinder driving an electromagnet through a coil of wire to generate current in low-knot flow.
-Due to high computational times, a cylinder of radius 0.2m and 1.0 kg in 1.0 m/s inlet flow at Reynolds number 100 is initialized to drive a magnet with 0.2 Am^2 magnetic moment in a 10 Ohm resistor load, which delivers approximately 4 microwatts of power.
+## Project Overview
 
-Results suggest that a VIV-driven hydropower system can be used to power low power electronic systems and lend a unique advantage over other hydropower systems due to the ease of scaling up such a system to have dozens of cylidners to couple and deliver commercial level of power.
+Developed a Python-based computational fluid dynamics (CFD) model to investigate hydropower generation using vortex-induced vibrations (VIV). Periodic vortex shedding creates oscillating lift forces on a cylindrical bluff body, driving an attached magnet through an electromagnetic coil to generate electricity. The project explores the feasibility of harvesting renewable energy from low-velocity water flows.
 
+## Theory
 
-A 161x161 Eulerian mesh is initialized in a 5x5 meter domain. A seperate 100 point Langrangian mesh is initialized to define the cylinder's boundary. 
-The 2-D incompressible Navier-Stokes equation is solved via Chorin's projection method and Jacobi's iterative method is used to solve for pressure corrections. 
-A 4-point Peskin kernel method is used to treat fluid-structure interaction and capture the VIV effects by coupling the Eulerian and Langrangian mesh at every time step.
-Simulation uses 20000 time steps with adaptive time stepping and Courant-Friedrichs-Lewy condition of 0.5 to improve numerical stability. 
+The model solves the two-dimensional incompressible Navier–Stokes equations to simulate fluid flow around an oscillating cylinder:
 
-To verify accuracy of wake behavior, a statistical method is used to calculate correlational coefficients of the flow at each time step and using Fast-Fourier-Transform (FFT) to 
-ascertain the vortex shedding frequency to calculate a Strouhal number of 0.195, which matches experimental data on cylindrical flow Strouhal number of 0.173 with an error of +0.0221. 
+$$\frac{\partial \mathbf{u}}{\partial t}+(\mathbf{u}\cdot\nabla)\mathbf{u}=-\frac{1}{\rho}\nabla p+\nu\nabla^2\mathbf{u}+\mathbf{f}$$
 
-Rigorous details on methodology, parameters, and results are summarized in my senior research: https://archive.org/details/energy-harvesting-with-vortex-induced-vibrations-archive
+$$\nabla\cdot\mathbf{u}=0$$
 
+Vortex shedding frequency is characterized by the dimensionless Strouhal number:
+
+$$St=\frac{f_sD}{U}$$
+
+where \(f_s\) is the vortex shedding frequency, \(D\) is the cylinder diameter, and \(U\) is the inlet flow velocity.
+
+## How It Was Built
+
+Developed a Python CFD solver using a 161×161 Eulerian grid and a 100-point Lagrangian boundary mesh to model fluid–structure interactions. Implemented Chorin's projection method, finite-difference discretization, and Jacobi iteration for pressure correction, coupling the fluid and cylinder through a four-point Peskin immersed boundary kernel. Simulated 20,000 time steps using adaptive time stepping and a Courant–Friedrichs–Lewy (CFL) condition of 0.5 to maintain numerical stability. Applied time-series correlation analysis and Fast Fourier Transforms (FFT) to extract dominant vortex shedding frequencies and validate wake behavior.
+
+## Results
+
+Simulated a 0.2 m radius cylinder in 1.0 m/s inlet flow at Reynolds number 100, generating approximately **4.27 μW of electrical power** through electromagnetic induction. Frequency analysis produced a Strouhal number of **0.195**, compared with the experimental benchmark of 0.173, an absolute difference of 0.022. Results demonstrate the feasibility of VIV-based energy harvesting for low-power electronics and motivate further investigation into multi-cylinder configurations for increased power generation.
+
+## Technologies
+
+Python, NumPy, Matplotlib, Computational Fluid Dynamics, Numerical PDE Solvers, Finite Difference Methods, Chorin Projection, Immersed Boundary Method, Fluid–Structure Interaction, FFT, Time-Series Analysis.
+
+## Research Paper
+
+Detailed mathematical methodology, numerical implementation, validation, and experimental results are presented in my senior research paper:
+
+[Energy Harvesting with Vortex-Induced Vibrations](https://archive.org/details/energy-harvesting-with-vortex-induced-vibrations-archive)
